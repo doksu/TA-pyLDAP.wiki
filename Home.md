@@ -68,7 +68,7 @@ To function properly, TA-pyLDAP requires the following software:
 
 ### Installation
 
-Simply install this app on your search head/s. 
+Simply install this app on your search head/s and restart Splunk.
 
 ### Configuration
 
