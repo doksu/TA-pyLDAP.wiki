@@ -1,0 +1,83 @@
+# TA-pyLDAP
+
+Python LDAP Technology Add-On for Splunk
+
+This app provides a generating command to directly query an LDAP directory from a Splunk search and has no dependencies or required configuration. Simply install this app on your search head then use the ldapquery command like so: | ldapquery uri="ldap://ldap.example.com" basedn="dc=example,dc=com"
+
+Please see below for more information regarding usage options.
+
+N.B. This app uses the splunk-sdk-python-1.6.2 and python-ldap libraries.
+
+---
+
+### OVERVIEW
+
+- Release notes
+- Support and resources
+
+### INSTALLATION AND CONFIGURATION
+
+- Requirements
+- Installation
+- Configuration
+
+### USAGE
+
+---
+
+### OVERVIEW
+
+#### Release notes
+
+##### About this release
+
+Version 0.2.* of TA-pyLDAP is compatible with:
+
+| Splunk Enterprise versions | 6.3+ |
+| --- | --- |
+| Platforms | Linux |
+| Lookup file changes | None |
+
+##### Fixed issues
+
+- None
+
+##### Known issues
+
+- Unauthenticated binds to Active Directory fail (all other LDAP implementations tested worked well)
+- STARTTLS support not yet implemented (use ldaps for the time being)
+- Probably doesn't work on a Windows search head (but this is strongly discouraged by the vendor) 
+
+#### Support and resources
+
+Please post questions at <https://answers.splunk.com>, however this app is provided as is with no warranty, implied or otherwise; please see the LICENSE document for more information. Feedback about possible improvements and good news stories of how this app has helped your organisation are most welcome.
+
+## INSTALLATION AND CONFIGURATION
+
+### Requirements
+
+#### Hardware requirements
+
+- None
+
+#### Software requirements
+
+To function properly, TA-pyLDAP requires the following software:
+
+- Splunk Enterprise 6.3+
+
+### Installation
+
+Simply install this app on your search head/s. 
+
+### Configuration
+
+No configuration is required. For your convenience, if you wish to use the same arguments in multiple ldapquery-based searches, we suggest using a macro.
+
+## Usage
+
+Here's a complex example utilising all the ldapquery command's optional arguments:
+
+    | ldapquery uri="ldaps://ldap.example.com:636" verifycert=true scope=onelevel basedn="ou=users,dc=example,dc=com" binddn="dn=splunk,ou=serviceaccounts,dc=example,dc=com" bindpassword="password" ldapfilter="(objectClass=posixAccount)" attributelist="cn mail"
+
+The reader may wondering why this command has been implemented to use passwords in plain text. In organisations where unauthenticated binds are not permitted, service accounts are used for use cases such as this and they always have far greater restrictions placed upon them than an ordinary user, especially the users who would typically have access to the _audit index where searches are logged and so it stands to reason that implementing arguably trivially-reversible encryption of credentials in this context is false security.
