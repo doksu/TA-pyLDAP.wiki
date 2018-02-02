@@ -2,7 +2,7 @@
 
 Python LDAP Technology Add-On for Splunk
 
-This app provides a generating command to directly query an LDAP directory from a Splunk search and has no dependencies or required configuration. Simply install this app on your search head then use the ldapquery command like so: | ldapquery uri="ldap://ldap.example.com" basedn="dc=example,dc=com"
+This app provides a generating command to directly query an LDAP directory from a Splunk search and has no dependencies or configuration. Simply install this app on your search head then use the ldapquery command like so: | ldapquery uri="ldap://ldap.example.com" basedn="dc=example,dc=com"
 
 Please see below for more information regarding usage options.
 
