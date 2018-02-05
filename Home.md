@@ -63,6 +63,7 @@ Please post questions at <https://answers.splunk.com>, however this app is provi
 
 To function properly, TA-pyLDAP requires the following software:
 
+- Linux
 - Splunk Enterprise 6.3+
 
 ### Installation
