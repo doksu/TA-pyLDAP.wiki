@@ -44,9 +44,8 @@ Version 0.2.* of TA-pyLDAP is compatible with:
 
 ##### Known issues
 
-- Unauthenticated binds to Active Directory currently fail (other LDAP implementations work well)
 - STARTTLS support not yet implemented (use ldaps for the time being)
-- This app is designed for use on Linux search heads and so is unlikely to work on Windows (which is also against best practices) or OS X (replacing _ldap.so and/or the whole python-ldap library provided in this app with that from OS X is likely to work)
+- Unauthenticated binds to Active Directory currently fail (other LDAP implementations work well)
 
 #### Support and resources
 
