@@ -44,6 +44,7 @@ Version 0.2.* of TA-pyLDAP is compatible with:
 
 ##### Known issues
 
+- On older distributions which lack Python2.7 (such as RHEL 6), the libpython2.7.so.1.0 dependency is not met by the app (https://github.com/doksu/TA-pyLDAP/issues/1)
 - STARTTLS support not yet implemented (use ldaps for the time being)
 - Unauthenticated binds to Active Directory currently fail (other LDAP implementations work well)
 
